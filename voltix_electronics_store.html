@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltix — Electronics Store</title>
+<style>
+:root{--navy:#101b32;--blue:#3268e8;--pale:#f3f6fc;--ink:#1b2740;--muted:#71809b;--line:#e5eaf3;--white:#fff;--green:#15966b}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f9fd;color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+.top{background:var(--navy);color:white;padding:11px 5%;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px}
+.top span:last-child{color:#c7d5f5}
+header{background:#fff;padding:18px 5%;display:flex;align-items:center;gap:25px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1px;color:var(--navy);white-space:nowrap}
+.logo b{color:var(--blue)}
+.search{display:flex;flex:1;max-width:650px;background:#f3f6fc;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.search input{border:0;background:transparent;padding:13px 15px;outline:0;min-width:0;flex:1}
+.search button{border:0;background:var(--blue);color:#fff;padding:0 19px;cursor:pointer}
+.cartbtn{margin-left:auto;border:0;background:#edf2ff;color:var(--navy);border-radius:10px;padding:12px 15px;font-weight:700;cursor:pointer;white-space:nowrap}
+nav{display:flex;gap:25px;padding:13px 5%;background:#fff;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}
+nav a{color:#52617c;text-decoration:none;font-size:13px;font-weight:600}
+nav a:hover{color:var(--blue)}
+main{max-width:1200px;margin:auto;padding:28px 22px 60px}
+.hero{background:linear-gradient(115deg,#111d38,#234b9c 70%,#3678ee);border-radius:22px;padding:45px 5%;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero small{letter-spacing:2px;text-transform:uppercase;color:#b9d0ff;font-weight:700}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:13px 0}
+.hero p{color:#d6e2ff;max-width:460px;line-height:1.6}
+.hero button{border:0;background:#fff;color:#214caa;border-radius:9px;padding:13px 19px;font-weight:800;cursor:pointer}
+.hero-art{font-size:clamp(85px,14vw,155px);filter:drop-shadow(0 15px 20px #07142d66);padding:0 4%}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}
+.benefit{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;gap:11px;align-items:center}
+.benefit strong{display:block;font-size:13px}.benefit small{color:var(--muted);font-size:11px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:27px 0 15px}
+h2{font-size:23px;margin:0}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cat{border:1px solid var(--line);background:#fff;border-radius:14px;padding:18px 10px;text-align:center;cursor:pointer;color:var(--ink)}
+.cat:hover,.cat.active{border-color:#8daaf5;background:#edf2ff}
+.cat .emoji{font-size:30px;display:block;margin-bottom:8px}.cat b{font-size:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:17px 0}
+.toolbar select{padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.product{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;position:relative;display:flex;flex-direction:column;min-width:0}
+.product .pic{height:145px;background:linear-gradient(145deg,#f5f7fc,#eaf0ff);border-radius:11px;display:grid;place-items:center;font-size:70px;margin-bottom:12px}
+.tag{position:absolute;top:24px;left:23px;background:#e6f7f0;color:#13845f;font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px}
+.product h3{font-size:14px;line-height:1.4;margin:0 0 6px;min-height:39px}
+.rating{font-size:11px;color:#d38b20;margin-bottom:10px}
+.price{font-size:19px;font-weight:800}.old{font-size:11px;color:#9aa5b8;text-decoration:line-through;margin-left:6px}
+.product small{font-size:11px;color:var(--green);margin:7px 0 12px}
+.product button{margin-top:auto;border:0;background:var(--navy);color:#fff;border-radius:9px;padding:11px;cursor:pointer;font-weight:700;font-size:12px}
+.product button:hover{background:var(--blue)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:35px}
+footer{background:var(--navy);color:#d8e1f5;padding:30px 5%;text-align:center;font-size:12px}
+footer strong{font-size:20px;color:white}
+.overlay{position:fixed;inset:0;background:#07112688;z-index:10;display:none;justify-content:flex-end}
+.overlay.show{display:flex}
+.drawer{background:white;width:min(420px,100%);height:100%;padding:22px;overflow:auto}
+.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.drawerhead h2{font-size:21px}.close{border:0;background:#eef2fa;border-radius:8px;padding:8px 12px;cursor:pointer}
+.cartline{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+.cartemoji{font-size:35px;background:#f1f4fb;border-radius:10px;padding:9px}
+.cartinfo{flex:1}.cartinfo b{font-size:13px;display:block}.cartinfo small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{border:1px solid var(--line);background:white;border-radius:6px;padding:3px 8px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:20px 0}
+.checkout{width:100%;padding:14px;background:var(--blue);color:white;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.note{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin-top:12px}
+@media(max-width:850px){.products{grid-template-columns:repeat(3,1fr)}.hero-art{padding:0}.categories{grid-template-columns:repeat(5,minmax(85px,1fr))}}
+@media(max-width:620px){header{flex-wrap:wrap;gap:12px}.logo{font-size:24px}.search{order:3;flex-basis:100%;max-width:none}.cartbtn{padding:10px}.hero{padding:30px 22px}.hero-art{font-size:75px}.benefits{grid-template-columns:1fr}.categories{display:flex;overflow:auto}.cat{min-width:105px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:18px 13px 40px}.product .pic{height:115px;font-size:56px}}
+</style>
+</head>
+<body>
+<div class="top"><span>⚡ VOLTIX — POWER YOUR EVERYDAY</span><span>Demo storefront · Free shipping on demo orders</span></div>
+<header>
+  <div class="logo">voltix<b>.</b></div>
+  <form class="search" id="searchForm"><input id="searchInput" placeholder="Search phones, laptops, headphones..." aria-label="Search products"><button>Search</button></form>
+  <button class="cartbtn" id="openCart">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+<nav>
+  <a href="#categories">Categories</a><a href="#products">Featured products</a><a href="#benefits">Why Voltix</a>
+</nav>
+<main>
+  <section class="hero">
+    <div><small>Next-gen tech starts here</small><h1>Upgrade your<br>everyday.</h1><p>Discover the tech you love — from powerful laptops to pocket-sized essentials.</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore products →</button></div>
+    <div class="hero-art" aria-hidden="true">🎧</div>
+  </section>
+  <section class="benefits" id="benefits">
+    <div class="benefit"><span>🚚</span><div><strong>Fast delivery</strong><small>Demo delivery information</small></div></div>
+    <div class="benefit"><span>🛡️</span><div><strong>Secure shopping</strong><small>Safe demo experience</small></div></div>
+    <div class="benefit"><span>💬</span><div><strong>Helpful support</strong><small>Here when you need us</small></div></div>
+  </section>
+  <div class="sectionhead" id="categories"><div><h2>Shop by category</h2><p>Find the right tech for you.</p></div></div>
+  <section class="categories">
+    <button class="cat active" data-cat="All"><span class="emoji">✨</span><b>All products</b></button>
+    <button class="cat" data-cat="Phones"><span class="emoji">📱</span><b>Phones</b></button>
+    <button class="cat" data-cat="Laptops"><span class="emoji">💻</span><b>Laptops</b></button>
+    <button class="cat" data-cat="Audio"><span class="emoji">🎧</span><b>Audio</b></button>
+    <button class="cat" data-cat="Accessories"><span class="emoji">⌚</span><b>Accessories</b></button>
+  </section>
+  <div class="sectionhead" id="products"><div><h2>Featured products</h2><p>Handpicked tech for your setup.</p></div></div>
+  <div class="toolbar"><span id="resultCount" class="hint">8 products</span><select id="sort"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+  <section class="products" id="productGrid"></section>
+</main>
+<footer><strong>voltix<span style="color:#75a0ff">.</span></strong><p>Technology made simple.</p><p>Student-built storefront demo · Product names, prices and availability are illustrative.</p></footer>
+
+<div class="overlay" id="cartOverlay">
+ <aside class="drawer">
+  <div class="drawerhead"><h2>Your shopping cart</h2><button class="close" id="closeCart">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+  <button class="checkout" id="checkout">Continue (demo only)</button>
+  <p class="note">This is a learning project. No payment, checkout, order placement or delivery is connected.</p>
+ </aside>
+</div>
+<script>
+const products=[
+{id:1,name:"Nova X5 Smartphone",cat:"Phones",emoji:"📱",price:24999,old:28999,rating:"★★★★★ 4.8",tag:"BESTSELLER"},
+{id:2,name:"AeroBook 14 Laptop",cat:"Laptops",emoji:"💻",price:62999,old:69999,rating:"★★★★☆ 4.6",tag:"POPULAR"},
+{id:3,name:"Pulse Wireless Headphones",cat:"Audio",emoji:"🎧",price:3999,old:4999,rating:"★★★★★ 4.7",tag:"DEAL"},
+{id:4,name:"Sonic Mini Bluetooth Speaker",cat:"Audio",emoji:"🔊",price:2299,old:2799,rating:"★★★★☆ 4.4",tag:""},
+{id:5,name:"FitTrack Smart Watch",cat:"Accessories",emoji:"⌚",price:5499,old:6499,rating:"★★★★☆ 4.5",tag:"NEW"},
+{id:6,name:"TabLite 10 Tablet",cat:"Accessories",emoji:"📟",price:18999,old:21999,rating:"★★★★☆ 4.3",tag:""},
+{id:7,name:"ClickPro Wireless Mouse",cat:"Accessories",emoji:"🖱️",price:899,old:1199,rating:"★★★★★ 4.8",tag:"VALUE"},
+{id:8,name:"SnapCharge Power Bank",cat:"Accessories",emoji:"🔋",price:1799,old:2199,rating:"★★★★☆ 4.5",tag:""}
+];
+let activeCat="All",query="",cart={};
+const money=n=>"₹"+n.toLocaleString("en-IN");
+function render(){
+ let list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&p.name.toLowerCase().includes(query));
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("resultCount").textContent=`${list.length} product${list.length===1?"":"s"}`;
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+ <article class="product"><div class="pic">${p.emoji}</div>${p.tag?`<span class="tag">${p.tag}</span>`:""}
+ <h3>${p.name}</h3><div class="rating">${p.rating}</div><div><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span></div><small>✓ Demo listing · Illustrative price</small>
+ <button onclick="addToCart(${p.id})">Add to cart</button></article>`).join(""):`<div class="empty">No products found. Try another search.</div>`;
+}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();document.getElementById("cartOverlay").classList.add("show")}
+function updateCart(){
+ let count=Object.values(cart).reduce((a,b)=>a+b,0),total=0;
+ document.getElementById("cartCount").textContent=count;
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);
+ document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{
+ let p=products.find(x=>x.id===Number(id));total+=p.price*q;
+ return `<div class="cartline"><div class="cartemoji">${p.emoji}</div><div class="cartinfo"><b>${p.name}</b><small>${money(p.price)} each</small><div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div></div></div>`;
+ }).join(""):`<p class="empty">Your cart is empty. Add something you like!</p>`;
+ document.getElementById("cartTotal").textContent=money(total);
+}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];updateCart()}
+document.querySelectorAll(".cat").forEach(btn=>btn.addEventListener("click",()=>{
+ activeCat=btn.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===btn));render();
+}));
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim().toLowerCase();render()});
+document.getElementById("sort").addEventListener("change",render);
+document.getElementById("openCart").addEventListener("click",()=>document.getElementById("cartOverlay").classList.add("show"));
+document.getElementById("closeCart").addEventListener("click",()=>document.getElementById("cartOverlay").classList.remove("show"));
+document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")e.currentTarget.classList.remove("show")});
+document.getElementById("checkout").addEventListener("click",()=>alert("This is a demo store only. No real orders or payments can be made."));
+render();updateCart();
+</script>
+</body>
+</html>
